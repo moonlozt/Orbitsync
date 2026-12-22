@@ -1,11 +1,35 @@
 Listen to the sound of the wave.
 
-Orbitsync is a minimal, open-source Android music player with no ads, no trackers, and pure local-first control.
+Step into a calmer way to listen. Orbitsync is an open-source music player crafted for people who just want their songs, their lyrics, and their friends in one quiet, focused space. No ads, no subscriptions, no trackers, and no clutter getting between you and the track.
 
-Features:
-* Ad-free streaming with offline audio downloads and background playback
-* Real-time Listen Together rooms with host-locked synchronized playback
-* Time-synced lyrics with tap-to-seek, tap-artwork inline lyrics, and customizable styling
-* Optional YouTube Music sign-in to sync your personalized home feed, likes, and playlists
-* Pure OLED monochrome theme with customizable accent palettes, typography, and progress bar styles
-* Local listening statistics, incognito mode, portable JSON backups, and Drive Mode support
+PURE LISTENING, ZERO NOISE
+Press play and let the music carry on without interruptions.
+• Stream millions of songs free of ads, even with your screen off
+• Download individual tracks, favorites, and entire playlists for offline listening
+• Enjoy gapless playback, skip silence, playback speed controls, and SponsorBlock skipping
+• Switch to oversized Drive Mode controls whenever you are on the road
+
+SYNC THE WAVE WITH LISTEN TOGETHER
+Distance should not stop you from sharing a song in the exact same moment.
+• Open a live Listen Together room and invite friends with a simple room code
+• Stay locked to the same beat with host-controlled playback for everyone in the room
+• Discover tracks together without counting down to press play
+
+LYRICS THAT MOVE WITH THE MUSIC
+Turn every track into an interactive experience.
+• Follow time-synced lyrics that highlight naturally as the song unfolds
+• Tap any line to jump straight to that moment in the track
+• Tap the album cover to reveal inline lyrics right inside the player
+• Adjust text size, alignment, blur, and spacing to match how you read
+
+SHAPE YOUR OWN SOUNDSTAGE
+Make Orbitsync feel unmistakably yours from the first glance.
+• Deep OLED monochrome foundation with selectable color palettes
+• Import your own custom fonts or choose from built-in typography styles
+• Personalize your player controls, artwork corners, and music length bar
+
+YOUR LIBRARY, ON YOUR TERMS
+Whether you like to stay completely local or bring your cloud library along, you are always in control.
+• Optionally sign in with YouTube Music to sync your home feed, likes, and playlists
+• Organize playlists with custom covers, explore artist discographies, and track your daily listening stats
+• Turn on incognito mode anytime, block screenshots, and back up your entire library to a portable JSON file
