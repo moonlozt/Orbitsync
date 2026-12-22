@@ -1,9 +1,11 @@
-Welcome to Orbitsync v1.0.0.
+Orbitsync v1.0.0
 
-New:
-* Initial public release with ad-free streaming, offline downloads, and local playlists
-* Listen Together rooms with real-time synchronized playback
-* Time-synced lyrics with tap-to-seek and inline artwork toggle
-* Optional YouTube Music sign-in and personalized home shelves
-* Monochrome OLED theme with custom accent palettes and deep settings search
-* Portable JSON backups, Drive Mode, and GitHub update checks
+Features:
+* Stream music without ads in the background
+* Listen Together rooms with real-time synced playback
+* Search songs, albums, artists, and playlists
+* Synced lyrics with tap to seek
+* Download tracks and playlists for offline playback
+* Optional YouTube Music sign in for your home feed, likes, and playlists
+* Custom palettes, fonts, player styles, and pure OLED dark theme
+* Local listening statistics, JSON backups, and Drive Mode
