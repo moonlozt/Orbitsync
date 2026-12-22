@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security & Privacy Policy
+    url: https://github.com/moonlozt/Orbitsync/blob/main/SECURITY.md
+    about: Please report security or privacy vulnerabilities privately instead of opening a public issue.
+  - name: Contribution Guidelines
+    url: https://github.com/moonlozt/Orbitsync/blob/main/CONTRIBUTING.md
+    about: Read our coding, design, and pull request guidelines before contributing.

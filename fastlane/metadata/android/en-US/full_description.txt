@@ -1,0 +1,11 @@
+Listen to the sound of the wave.
+
+Orbitsync is a minimal, open-source Android music player with no ads, no trackers, and pure local-first control.
+
+Features:
+* Ad-free streaming with offline audio downloads and background playback
+* Real-time Listen Together rooms with host-locked synchronized playback
+* Time-synced lyrics with tap-to-seek, tap-artwork inline lyrics, and customizable styling
+* Optional YouTube Music sign-in to sync your personalized home feed, likes, and playlists
+* Pure OLED monochrome theme with customizable accent palettes, typography, and progress bar styles
+* Local listening statistics, incognito mode, portable JSON backups, and Drive Mode support

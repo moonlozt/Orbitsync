@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Orbitsync</string>
+    <string name="home">Home</string>
+    <string name="search">Search</string>
+    <string name="library">Library</string>
+    <string name="greeting">Good evening</string>
+    <string name="greeting_subtitle">Find your next favorite sound.</string>
+    <string name="made_for_you">Made for you</string>
+    <string name="see_all">See all</string>
+    <string name="recently_played">Recently played</string>
+    <string name="search_hint">Songs, artists, albums</string>
+    <string name="search_title">Search the universe</string>
+    <string name="search_description">Your connected catalog will appear here in a later phase.</string>
+    <string name="search_empty">No tracks match “%1$s”</string>
+    <string name="search_loading">Searching YouTube Music…</string>
+    <string name="search_error">Search is unavailable. Check your connection and try again.</string>
+    <string name="your_library">Your library</string>
+    <string name="library_description">Saved music and playlists will live here.</string>
+    <string name="library_empty">Your collection is waiting</string>
+    <string name="saved_tracks">Saved tracks</string>
+    <string name="save_track">Save track</string>
+    <string name="remove_saved_track">Remove saved track</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="next">Next</string>
+    <string name="resolving_stream">Preparing audio…</string>
+    <string name="playback_unavailable">This track cannot be played right now.</string>
+    <string name="playing_from">Playing from %1$s</string>
+</resources>
+
