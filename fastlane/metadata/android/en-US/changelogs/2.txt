@@ -1,4 +1,4 @@
-Orbitsync v1.0.0
+Orbitsync 1.0.0
 
 Features:
 * Stream music without ads in the background

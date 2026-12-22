@@ -1,0 +1,11 @@
+Orbitsync 1.0.0
+
+Mga Tampok:
+* Mag-stream ng musika nang walang ads sa background
+* Listen Together rooms na may real-time synced playback
+* Maghanap ng mga kanta, album, artist, at playlist
+* Synced lyrics na may tap to seek
+* Mag-download ng mga kanta at playlist para sa offline playback
+* Opsyonal na YouTube Music sign in para sa home feed, likes, at playlists
+* Custom palettes, fonts, player styles, at pure OLED dark theme
+* Local listening stats, JSON backups, at Drive Mode

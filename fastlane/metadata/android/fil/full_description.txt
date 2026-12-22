@@ -1,0 +1,35 @@
+Listen to the sound of the wave.
+
+Pumasok sa mas payapang paraan ng pakikinig. Ang Orbitsync ay isang open-source na music player na ginawa para sa mga gusto lang ng kanilang mga kanta, lyrics, at mga kaibigan sa isang malinis at tahimik na espasyo. Walang ads, walang subscription, walang tracker, at walang sagabal.
+
+PURONG PAKIKINIG, WALANG INGAY
+Mag-play at hayaang tumuloy ang musika nang walang abala.
+• Mag-stream ng musika nang walang ads, kahit naka-off ang screen
+• Mag-download ng mga kanta, paborito, at buong playlist para sa offline na pakikinig
+• Gapless playback, skip silence, playback speed controls, at SponsorBlock skipping
+• Gamitin ang malalaking kontrol ng Drive Mode habang nasa biyahe
+
+SABAY-SABAY SA LISTEN TOGETHER
+Hindi hadlang ang distansya para makinig nang sabay sa iisang kanta.
+• Gumawa ng live Listen Together room at mag-imbita gamit ang simpleng room code
+• Manatiling naka-sync sa iisang beat na kontrolado ng host
+• Tumuklas ng mga bagong kanta kasama ang mga kaibigan
+
+LYRICS NA SUMASABAY SA MUSIKA
+Gawing mas buhay ang bawat tugtog.
+• Sundan ang time-synced lyrics na nagha-highlight habang tumutugtog ang kanta
+• I-tap ang anumang linya para lumundag agad sa bahaging iyon
+• I-tap ang album cover para makita ang inline lyrics sa loob mismo ng player
+• I-adjust ang laki ng text, alignment, blur, at spacing ayon sa gusto mo
+
+IHUBOG ANG SARILING ESTILO
+Gawing tunay na sa iyo ang hitsura ng Orbitsync.
+• Pure OLED monochrome na disenyo na may mapagpipiliang color palettes
+• Mag-import ng sariling font o pumili mula sa built-in typography styles
+• I-customize ang player controls, artwork corners, at music length bar
+
+ANG LIBRARY MO, SA SARILING PARAAN
+Manatiling lokal o i-sync ang cloud library mo — ikaw palagi ang may kontrol.
+• Opsyonal na mag-sign in sa YouTube Music para ma-sync ang home feed, likes, at playlists
+• Ayusin ang mga playlist na may custom covers at tingnan ang daily listening stats
+• Gamitin ang incognito mode anumang oras, i-block ang screenshots, at i-back up ang library sa JSON file
