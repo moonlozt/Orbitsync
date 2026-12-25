@@ -101,10 +101,18 @@ flowchart TD
 <div align="center">
   <p>
     <a href="https://github.com/moonlozt/Orbitsync/releases">
-      <img src="assets/badges/get-it-on-github.svg" alt="Get it on GitHub" height="62" />
+      <img src="assets/badges/get-it-on-github.svg" alt="Get it on GitHub" height="60" />
+    </a>
+    &nbsp;
+    <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.orbitsync.music%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmoonlozt%2FOrbitsync%22%2C%22author%22%3A%22moonlozt%22%2C%22name%22%3A%22Orbitsync%22%7D">
+      <img src="assets/badges/get-it-on-obtainium.png" alt="Get it on Obtainium" height="60" />
+    </a>
+    &nbsp;
+    <a href="https://moonlozt.github.io/Orbitsync/">
+      <img src="assets/badges/get-it-on-fdroid.png" alt="Get it on F-Droid" height="60" />
     </a>
   </p>
-  <p><sub>Android 8.0 (API 26) or newer &nbsp;·&nbsp; IzzyOnDroid &amp; F-Droid coming soon</sub></p>
+  <p><sub>Android 8.0 (API 26) or newer &nbsp;·&nbsp; Direct APK, Obtainium auto updates, or self hosted F-Droid repo</sub></p>
 </div>
 
 ### Build from Source

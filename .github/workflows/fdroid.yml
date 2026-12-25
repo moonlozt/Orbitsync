@@ -1,0 +1,254 @@
+name: Publish F-Droid Repository
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-repo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install fdroidserver and tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apksigner aapt2 qrencode python3-pip pipx
+          pipx install fdroidserver
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Decode F-Droid signing keystore
+        env:
+          FDROID_KEYSTORE_B64: ${{ secrets.FDROID_KEYSTORE_B64 }}
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+        run: |
+          if [ -z "$FDROID_KEYSTORE_B64" ] || [ -z "$FDROID_KEYSTORE_PASS" ]; then
+            echo "::error::Missing FDROID_KEYSTORE_B64 or FDROID_KEYSTORE_PASS repository secret."
+            exit 1
+          fi
+          echo "$FDROID_KEYSTORE_B64" | tr -d '\r\n' | base64 --decode > "$RUNNER_TEMP/fdroid-repo.p12"
+          chmod 600 "$RUNNER_TEMP/fdroid-repo.p12"
+
+      - name: Extract repository SHA-256 fingerprint
+        env:
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+          FDROID_KEY_ALIAS: ${{ secrets.FDROID_KEY_ALIAS || 'fdroidrepo' }}
+        run: |
+          FINGERPRINT=$(keytool -list -v \
+            -keystore "$RUNNER_TEMP/fdroid-repo.p12" \
+            -storepass "$FDROID_KEYSTORE_PASS" \
+            -alias "$FDROID_KEY_ALIAS" \
+            | awk '/SHA256:/ {gsub(":", "", $2); print toupper($2); exit}')
+          if [ -z "$FINGERPRINT" ]; then
+            echo "::error::Could not extract SHA-256 fingerprint from keystore (check FDROID_KEY_ALIAS and password)."
+            exit 1
+          fi
+          echo "REPO_FINGERPRINT=$FINGERPRINT" >> "$GITHUB_ENV"
+
+      - name: Download release APKs from GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fdroid_work/repo
+          TAGS=$(gh release list --repo "${{ github.repository }}" --limit 5 --json tagName -q '.[].tagName')
+          COUNT=0
+          for TAG in $TAGS; do
+            TMP_DIR="$RUNNER_TEMP/release-$TAG"
+            mkdir -p "$TMP_DIR"
+            if gh release download "$TAG" --repo "${{ github.repository }}" --pattern "*.apk" -D "$TMP_DIR"; then
+              for APK in "$TMP_DIR"/*.apk; do
+                [ -f "$APK" ] || continue
+                SAFE_TAG=$(echo "$TAG" | tr -cd 'A-Za-z0-9._-')
+                cp "$APK" "fdroid_work/repo/Orbitsync-${SAFE_TAG}.apk"
+                COUNT=$((COUNT + 1))
+              done
+            fi
+          done
+          if [ "$COUNT" -eq 0 ]; then
+            echo "::error::No release APKs found on GitHub Releases."
+            exit 1
+          fi
+          ls -lh fdroid_work/repo/
+
+      - name: Prepare F-Droid config and Fastlane metadata
+        env:
+          FDROID_KEY_ALIAS: ${{ secrets.FDROID_KEY_ALIAS || 'fdroidrepo' }}
+        run: |
+          mkdir -p fdroid_work/metadata/com.orbitsync.music
+          cp app/src/main/res/drawable-nodpi/orbitsync_logo.png fdroid_work/orbitsync_logo.png
+
+          cat <<EOF > fdroid_work/config.yml
+          repo_url: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/repo"
+          repo_name: "Orbitsync Official Repo"
+          repo_icon: "orbitsync_logo.png"
+          repo_description: "Official F-Droid repository for Orbitsync. Minimal, open-source music player."
+          archive_older: 3
+          keystore: "$RUNNER_TEMP/fdroid-repo.p12"
+          repo_keyalias: "$FDROID_KEY_ALIAS"
+          keystorepass: {env: FDROID_KEYSTORE_PASS}
+          keypass: {env: FDROID_KEYSTORE_PASS}
+          EOF
+          chmod 600 fdroid_work/config.yml
+
+          cat <<'EOF' > fdroid_work/metadata/com.orbitsync.music.yml
+          Categories:
+            - Multimedia
+          License: GPL-3.0-only
+          AuthorName: moonlozt
+          SourceCode: https://github.com/moonlozt/Orbitsync
+          IssueTracker: https://github.com/moonlozt/Orbitsync/issues
+          WebSite: https://github.com/moonlozt/Orbitsync
+          Name: Orbitsync
+          EOF
+
+          cp -r fastlane/metadata/android/* fdroid_work/metadata/com.orbitsync.music/
+
+      - name: Build signed F-Droid repository index
+        env:
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+        run: |
+          cd fdroid_work
+          fdroid update --create-metadata --pretty
+
+      - name: Build GitHub Pages landing page and QR code
+        run: |
+          REPO_BASE="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+          REPO_URL="${REPO_BASE}/repo"
+          FDROID_LINK="fdroidrepos://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/repo?fingerprint=${REPO_FINGERPRINT}"
+          FULL_SHARE_URL="${REPO_URL}?fingerprint=${REPO_FINGERPRINT}"
+
+          mkdir -p public
+          cp -r fdroid_work/repo public/repo
+          if [ -d fdroid_work/archive ]; then
+            cp -r fdroid_work/archive public/archive
+          fi
+          cp app/src/main/res/drawable-nodpi/orbitsync_logo.png public/icon.png
+          qrencode -s 8 -m 2 -o public/qr.png "$FULL_SHARE_URL"
+
+          cat <<EOF > public/index.html
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <title>Orbitsync — Official F-Droid Repository</title>
+            <style>
+              :root { color-scheme: dark; }
+              * { box-sizing: border-box; }
+              body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 24px;
+                background: #090909;
+                color: #f5f5f5;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+              }
+              .card {
+                width: 100%;
+                max-width: 520px;
+                background: #141414;
+                border: 1px solid #262626;
+                border-radius: 28px;
+                padding: 32px 26px;
+                text-align: center;
+              }
+              .logo { width: 76px; height: 76px; border-radius: 18px; }
+              h1 { margin: 14px 0 6px; font-size: 28px; letter-spacing: -0.4px; }
+              .tag { margin: 0 0 22px; color: #a3a3a3; font-size: 15px; }
+              .btn {
+                display: inline-block;
+                width: 100%;
+                padding: 14px 18px;
+                border-radius: 999px;
+                background: #ffffff;
+                color: #090909;
+                font-weight: 700;
+                font-size: 15px;
+                text-decoration: none;
+              }
+              .btn:hover { background: #e5e5e5; }
+              .qr {
+                margin: 22px auto 16px;
+                padding: 12px;
+                background: #ffffff;
+                border-radius: 18px;
+                width: 204px;
+                height: 204px;
+              }
+              .qr img { width: 100%; height: 100%; display: block; }
+              .box {
+                margin-top: 14px;
+                padding: 12px 14px;
+                background: #0c0c0c;
+                border: 1px solid #262626;
+                border-radius: 14px;
+                text-align: left;
+                font-size: 12px;
+                color: #b5b5b5;
+                word-break: break-all;
+              }
+              .box strong { display: block; color: #ffffff; margin-bottom: 4px; font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; }
+              .links { margin-top: 20px; font-size: 13px; color: #8c8c8c; }
+              .links a { color: #e5e5e5; text-decoration: none; }
+              .links a:hover { text-decoration: underline; }
+            </style>
+          </head>
+          <body>
+            <main class="card">
+              <img class="logo" src="icon.png" alt="Orbitsync" />
+              <h1>Orbitsync</h1>
+              <p class="tag">Official F-Droid Repository · Listen to the sound of the wave.</p>
+              <a class="btn" href="${FDROID_LINK}">Add to F-Droid / Droid-ify / Neo Store</a>
+              <div class="qr"><img src="qr.png" alt="F-Droid Repo QR Code" /></div>
+              <div class="box">
+                <strong>Repository URL</strong>
+                ${REPO_URL}
+              </div>
+              <div class="box">
+                <strong>SHA-256 Fingerprint</strong>
+                ${REPO_FINGERPRINT}
+              </div>
+              <p class="links">
+                <a href="https://github.com/moonlozt/Orbitsync">GitHub</a> &nbsp;·&nbsp;
+                <a href="https://github.com/moonlozt/Orbitsync/releases">Releases</a>
+              </p>
+            </main>
+          </body>
+          </html>
+          EOF
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build-repo
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
